@@ -130,6 +130,7 @@ export type CategoryKey =
 	| '10_so_career'
 	| '20_so_career'
 	| '25_so_career'
+	| '30_so_career'
 	| '1_teams'
 	| '2_teams'
 	| '1990s'
@@ -182,6 +183,7 @@ export type CategoryKey =
 	| 'le_3.0_gaa_season'
 	| 'le_100_gp_career'
 	| 'le_10_gp_career'
+	| 'le_25_gp_career'
 	| 'goalscorer_over_40'
 	| 'relative_del'
 	| 'relative_nhl'
@@ -270,8 +272,10 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'10_so_career': '10+ Shutouts / Karriere',
 		'20_so_career': '20+ Shutouts / Karriere',
 		'25_so_career': '25+ Shutouts / Karriere',
+		'30_so_career': '30+ Shutouts / Karriere',
 		le_100_gp_career: '≤ 100 Spiele / Karriere',
 		le_10_gp_career: '≤ 10 Spiele / Karriere',
+		le_25_gp_career: '≤ 25 Spiele / Karriere',
 		'1_teams': 'Nur ein Team',
 		'2_teams': 'Exakt 2 Teams',
 		'1990s': 'Aktiv in den 1990ern',
@@ -403,9 +407,11 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'10_so_career': '10+ Shutouts / Career',
 		'20_so_career': '20+ Shutouts / Career',
 		'25_so_career': '25+ Shutouts / Career',
+		'30_so_career': '30+ Shutouts / Career',
 		'5_so_season': '5+ Shutout Season',
 		le_100_gp_career: '≤ 100 Games / Career',
 		le_10_gp_career: '≤ 10 Games / Career',
+		le_25_gp_career: '≤ 25 Games / Career',
 		'1_teams': 'Single Team',
 		'2_teams': 'Exactly 2 Teams',
 		'1990s': 'Active in the 1990s',
