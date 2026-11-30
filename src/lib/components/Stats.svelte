@@ -199,17 +199,17 @@
 							</div>
 						</div>
 						<details class="text-xs text-gray-600">
-							<summary class="cursor-pointer hover:text-gray-800"
-								>{t('showDetails', $languageStore)}</summary
-							>
+							<summary class="cursor-pointer hover:text-gray-800">
+								{t('showDetails', $languageStore)}
+							</summary>
 							<div class="mt-2 space-y-1">
 								{#each Object.entries(game.playerSelections) as [cellKey, playerId] (cellKey)}
 									{@const score = game.cellScores?.[cellKey] ?? 0}
 									<div class="ml-2 flex justify-between items-center">
 										<div>
-											<span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-xs"
-												>{cellKey}</span
-											>:
+											<span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+												{cellKey}
+											</span>:
 											<span class={playerId ? 'font-semibold' : 'text-gray-400 italic'}>
 												{getPlayerName(playerId)}
 											</span>
