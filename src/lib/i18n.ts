@@ -357,7 +357,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'staff-del': 'Für ein DEL-Team ge\u00ADarbeitet',
 		first_name_starts_with_max: 'Vorname beginnt mit Max',
 		nikolaus_variants: 'Varianten von Nikolaus',
-		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer',
+		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer'
 	},
 	en: {
 		'20_goal': '20 Goals / Season',

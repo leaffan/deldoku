@@ -18,6 +18,7 @@ verifyDepsBeforeRun: false
 # (or in package.json), no longer from .npmrc. Direct dependencies are bumped in package.json.
 overrides:
   cookie@<0.7.0: ^0.7.2
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
   devalue@<5.9.3: ^5.9.3
   nanoid@<3.3.18: ^3.3.18
   postcss@<8.5.23: ^8.5.23
