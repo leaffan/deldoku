@@ -216,7 +216,9 @@ export type CategoryKey =
 	| '1_championships'
 	| '2_championships'
 	| 'staff-del'
-	| 'first_name_starts_with_max';
+	| 'first_name_starts_with_max'
+	| 'nikolaus_variants'
+	| 'del_leading_scorers';
 
 export const categories: Record<Language, Record<CategoryKey, string>> = {
 	de: {
@@ -353,7 +355,9 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'1_championships': 'DEL-Meister\u00ADschaft',
 		'2_championships': '2 Meister\u00ADschaften',
 		'staff-del': 'Für ein DEL-Team ge\u00ADarbeitet',
-		first_name_starts_with_max: 'Vorname beginnt mit Max'
+		first_name_starts_with_max: 'Vorname beginnt mit Max',
+		nikolaus_variants: 'Varianten von Nikolaus',
+		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer',
 	},
 	en: {
 		'20_goal': '20 Goals / Season',
@@ -489,7 +493,9 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'1_championships': '1 Cham\u00ADpion\u00ADship',
 		'2_championships': '2 Cham\u00ADpion\u00ADships',
 		'staff-del': 'Worked as DEL Staff',
-		first_name_starts_with_max: 'First name starts with Max'
+		first_name_starts_with_max: 'First name starts with Max',
+		nikolaus_variants: 'Variants of Nikolaus',
+		del_leading_scorers: 'One-time DEL Leading Scorer'
 	}
 };
 
