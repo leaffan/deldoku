@@ -1,6 +1,11 @@
 <script lang="ts">
 	import type { DELPlayer, DELDokuChallenge } from '#lib/data.ts';
-	import { validatePlayerMatch, getStatsApiUrl, samePlayer } from '#lib/data.ts';
+	import {
+		validatePlayerMatch,
+		getStatsApiUrl,
+		samePlayer,
+		getChallengeNumber
+	} from '#lib/data.ts';
 	import { languageStore } from '#lib/stores.ts';
 	import { t, categories, type Language } from '#lib/i18n.ts';
 	import { pngLogoCategories } from '#lib/pngLogoCategories.ts';
@@ -58,14 +63,16 @@
 		grid,
 		score,
 		$languageStore,
-		date
+		date,
+		number
 	}: {
 		grid: string;
 		score: number;
 		$languageStore: Language;
 		date: string;
+		number: number | null;
 	}) =>
-		`DELDoku ${formatDate(date, $languageStore)}\n 
+		`DELDoku ${number ? `#${number} · ` : ''}${formatDate(date, $languageStore)}\n 
 ${grid}\n
 ${t('score', $languageStore)}: ${score} / 1000\n
 #DELDoku
@@ -88,7 +95,9 @@ https://www.leaffan.net/deldoku
 			if (row < 2) grid += '\n';
 		}
 		const date = challenge?.date || '';
-		return resultTemplate({ grid, score: currentScore, $languageStore, date });
+		// The fallback challenge is not part of the daily series and gets no number
+		const number = date && !challenge.isFallback ? getChallengeNumber(date) : null;
+		return resultTemplate({ grid, score: currentScore, $languageStore, date, number });
 	}
 
 	let shareStatus = $state<'copied' | 'failed' | null>(null);

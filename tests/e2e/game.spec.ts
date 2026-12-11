@@ -5,6 +5,7 @@ test('loads the daily challenge', async ({ game, page }) => {
 	page.on('pageerror', (error) => errors.push(error));
 
 	await expect(page.getByText('E2E-Test')).toBeVisible();
+	await expect(page.locator('header')).toContainText('#1645');
 	await expect(page.getByRole('button', { name: /^Zeile .*: offen$/ })).toHaveCount(9);
 	await expect(game.cell(0, 0)).toHaveAccessibleName(
 		'Zeile 10 Playoff-Tore / Karriere, Spalte Aktiv in den 1990ern: offen'
@@ -61,7 +62,7 @@ test('copies the result for sharing', async ({ game, page, context }) => {
 	await expect(page.getByText('In die Zwischenablage kopiert')).toBeVisible();
 	// The Windows clipboard returns \r\n instead of \n
 	const text = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
-	expect(text).toContain('DELDoku 15.06.2030');
+	expect(text).toContain('DELDoku #1645 · 15.06.2030');
 	expect(text).toContain('🟩🟥⬜\n⬜⬜⬜\n⬜⬜⬜');
 	expect(text).toContain('Punkte: 100 / 1000');
 });

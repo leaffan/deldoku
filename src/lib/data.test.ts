@@ -107,6 +107,25 @@ describe('getDailyChallengeDate', () => {
 	});
 });
 
+describe('getChallengeNumber', () => {
+	it('starts at #1 on the first challenge day', () => {
+		expect(data.getChallengeNumber('2025-12-14')).toBe(1);
+		expect(data.getChallengeNumber('2025-12-15')).toBe(2);
+	});
+
+	it('counts across a year boundary', () => {
+		expect(data.getChallengeNumber('2026-12-14')).toBe(366);
+	});
+
+	it('numbers the current UTC day, independent of the local time zone', () => {
+		// 23:30 UTC is already the next day in Germany
+		vi.stubEnv('TZ', 'Europe/Berlin');
+		expect(data.getChallengeNumber(data.getDailyChallengeDate())).toBe(1645);
+		vi.setSystemTime(new Date('2030-06-16T00:00:00Z'));
+		expect(data.getChallengeNumber(data.getDailyChallengeDate())).toBe(1646);
+	});
+});
+
 describe('loadPlayers / getCurrentSeason', () => {
 	it('expands the compressed player format', async () => {
 		stubFetch({ 'all_players.json': jsonResponse(PLAYERS) });
