@@ -80,14 +80,21 @@ Versions follow [SemVer](https://semver.org/):
 - **MINOR**: new features
 - **PATCH**: fixes
 
-Tags have no `v` prefix (`2.0.0`). To release:
+Tags have no `v` prefix (`2.0.0`). To release and deploy to production:
 
-1. Bump `version` in `package.json` in a PR and merge it (the footer shows this version).
-2. Create the release, which also creates the tag on the current `main`:
+1. Pick the version from everything merged since the last release (`git log --oneline <last-tag>..origin/main`): one new feature already makes it a MINOR release.
+2. Bump `version` in `package.json` in a PR and merge it (the footer shows this version). The merge deploys to the test instance automatically.
+3. Check the test instance (`/deldoku_tst`).
+4. Create the release, which also creates the tag on the current `main`:
    ```sh
    gh release create 2.0.0 --target main --generate-notes
    ```
    The notes are built from PR titles and grouped by PR label (see `.github/release.yml`), so label PRs like their issues.
+5. Start the production deployment:
+   ```sh
+   gh workflow run deploy.yml -f environment=production -f tag=2.0.0
+   ```
+6. Approve the run on GitHub (**Review deployments** → `production` → **Approve and deploy**), then follow it with `gh run watch`. The run ends with a smoke test against the live site (see [Deployment](#deployment)).
 
 ## Deployment
 
