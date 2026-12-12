@@ -218,7 +218,10 @@ export type CategoryKey =
 	| 'staff-del'
 	| 'first_name_starts_with_max'
 	| 'nikolaus_variants'
-	| 'del_leading_scorers';
+	| 'del_leading_scorers'
+	| '1_season'
+	| '10_plus_seasons'
+	| '20_plus_seasons';
 
 export const categories: Record<Language, Record<CategoryKey, string>> = {
 	de: {
@@ -357,7 +360,10 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'staff-del': 'Für ein DEL-Team ge\u00ADarbeitet',
 		first_name_starts_with_max: 'Vorname beginnt mit Max',
 		nikolaus_variants: 'Varianten von Nikolaus',
-		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer'
+		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer',
+		'1_season': 'Eine DEL-Saison',
+		'20_plus_seasons': '20+ DEL-Saisons',
+		'10_plus_seasons': '10+ DEL-Saisons'
 	},
 	en: {
 		'20_goal': '20 Goals / Season',
@@ -495,7 +501,10 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'staff-del': 'Worked as DEL Staff',
 		first_name_starts_with_max: 'First name starts with Max',
 		nikolaus_variants: 'Variants of Nikolaus',
-		del_leading_scorers: 'One-time DEL Leading Scorer'
+		del_leading_scorers: 'One-time DEL Leading Scorer',
+		'1_season': 'One DEL Season',
+		'20_plus_seasons': '20+ DEL Seasons',
+		'10_plus_seasons': '10+ DEL Seasons'
 	}
 };
 
