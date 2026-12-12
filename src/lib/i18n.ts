@@ -363,7 +363,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer',
 		'1_season': 'Eine DEL-Saison',
 		'20_plus_seasons': '20+ DEL-Saisons',
-		'10_plus_seasons': '10+ DEL-Saisons',
+		'10_plus_seasons': '10+ DEL-Saisons'
 	},
 	en: {
 		'20_goal': '20 Goals / Season',
