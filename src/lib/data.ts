@@ -97,6 +97,17 @@ export function getDailyChallengeDate(): string {
 	return `${year}-${month}-${day}`;
 }
 
+// Running number of a daily challenge: #1 is the first published challenge (2025-12-14).
+// Both dates are taken as UTC midnight, so the result does not depend on the local time zone.
+const FIRST_CHALLENGE_DATE = Date.UTC(2025, 11, 14);
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+export function getChallengeNumber(date: string): number {
+	const [year, month, day] = date.split('-').map(Number);
+	const utcMs = Date.UTC(year, month - 1, day);
+	return Math.floor((utcMs - FIRST_CHALLENGE_DATE) / MS_PER_DAY) + 1;
+}
+
 // null only on 404 (file missing); network, server and parse errors are propagated
 // so they are shown as errors instead of as "no challenge" or the fallback challenge
 async function fetchChallengeFile(name: string): Promise<ChallengeFile | null> {

@@ -1,7 +1,12 @@
 <script lang="ts">
 	import GameBoard from '#lib/components/GameBoard.svelte';
 	import Stats from '#lib/components/Stats.svelte';
-	import { generateDailyChallenge, NoChallengeError, type DELDokuChallenge } from '#lib/data.ts';
+	import {
+		generateDailyChallenge,
+		getChallengeNumber,
+		NoChallengeError,
+		type DELDokuChallenge
+	} from '#lib/data.ts';
 	import { playersStore, languageStore, statsStore } from '#lib/stores.ts';
 	import { t } from '#lib/i18n.ts';
 	import { modalDialog } from '#lib/a11y.ts';
@@ -16,6 +21,10 @@
 	let loading = $state(true);
 	let error = $state<string | null>(null);
 	let noChallenge = $state(false);
+	// The fallback challenge is not part of the daily series and gets no number
+	let challengeNumber = $derived(
+		challenge && !challenge.isFallback ? getChallengeNumber(challenge.date) : null
+	);
 
 	// Load players, stats and challenge on component mount; not during prerendering in the build
 	if (browser)
@@ -100,6 +109,9 @@
 	<div class="max-w-4xl mx-auto flex justify-between items-center">
 		<div class="flex items-center gap-3">
 			<h1 class="text-lg sm:text-xl font-bold">DELDoku</h1>
+			{#if challengeNumber}
+				<span class="text-lg sm:text-xl font-normal text-white/80">#{challengeNumber}</span>
+			{/if}
 		</div>
 		<div class="flex items-center gap-3">
 			<button
