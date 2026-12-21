@@ -150,6 +150,7 @@ export type CategoryKey =
 	| 'nl-champion'
 	| 'czech-extraliga-champion'
 	| 'spengler-cup-winner'
+	| 'spengler-cup-all-star-team'
 	| 'hobey-baker-memorial-award-finalist'
 	| 'memorial-cup'
 	| 'deutschland-cup'
@@ -220,6 +221,7 @@ export type CategoryKey =
 	| 'nikolaus_variants'
 	| 'del_leading_scorers'
 	| '1_season'
+	| '5_plus_seasons'
 	| '10_plus_seasons'
 	| '20_plus_seasons';
 
@@ -300,6 +302,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'nl-champion': 'NL-Meister (Schweiz)',
 		'czech-extraliga-champion': 'Tsche\u00ADchischer Meister',
 		'spengler-cup-winner': 'Spengler-Cup-Sieger',
+		'spengler-cup-all-star-team': 'Spengler-Cup-All-Star-Team',
 		'hobey-baker-memorial-award-finalist': 'Finalist Hobey-Baker-Award',
 		'memorial-cup': 'Teil\u00ADnehmer Memorial Cup',
 		'deutschland-cup': 'Teil\u00ADnehmer Deutsch\u00ADland-Cup',
@@ -362,6 +365,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		nikolaus_variants: 'Varianten von Nikolaus',
 		del_leading_scorers: 'Einstmaliger DEL-Rekord-Scorer',
 		'1_season': 'Eine DEL-Saison',
+		'5_plus_seasons': '5+ DEL-Saisons',
 		'20_plus_seasons': '20+ DEL-Saisons',
 		'10_plus_seasons': '10+ DEL-Saisons'
 	},
@@ -441,6 +445,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'czech-extraliga-champion': 'Czech Extraliga Champion',
 		'liiga-champion': 'Liiga Champion',
 		'spengler-cup-winner': 'Spengler Cup Champion',
+		'spengler-cup-all-star-team': 'Spengler Cup All-Star Team',
 		'hobey-baker-memorial-award-finalist': 'Hobey Baker Award Finalist',
 		'memorial-cup': 'Memorial Cup Par\u00ADtici\u00ADpant',
 		'deutschland-cup': 'Deutsch\u00ADland Cup Par\u00ADtici\u00ADpant',
@@ -503,6 +508,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		nikolaus_variants: 'Variants of Nikolaus',
 		del_leading_scorers: 'One-time DEL Leading Scorer',
 		'1_season': 'One DEL Season',
+		'5_plus_seasons': '5+ DEL Seasons',
 		'20_plus_seasons': '20+ DEL Seasons',
 		'10_plus_seasons': '10+ DEL Seasons'
 	}
