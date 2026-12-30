@@ -9,8 +9,10 @@
 	import { languageStore } from '#lib/stores.ts';
 	import { t, categories, type Language } from '#lib/i18n.ts';
 	import { pngLogoCategories } from '#lib/pngLogoCategories.ts';
+	import { getJerseyNumber } from '#lib/jerseyNumber.ts';
 	import { debug } from '#lib/debug.ts';
 	import GameCell from './GameCell.svelte';
+	import JerseyIcon from './JerseyIcon.svelte';
 	import PlayerSearch from './PlayerSearch.svelte';
 	import { statsStore } from '#lib/stores.ts';
 	import { onMount } from 'svelte';
@@ -127,6 +129,8 @@ https://www.leaffan.net/deldoku
 	let logoMap: Record<string, string | null> = $state<Record<string, string>>({});
 
 	function getCategoryName(category: string): string {
+		const jerseyNumber = getJerseyNumber(category);
+		if (jerseyNumber !== null) return `${t('jerseyNumber', $languageStore)} ${jerseyNumber}`;
 		const lang = $languageStore === 'de' ? 'de' : 'en';
 		const categoryNames = categories[lang];
 		return categoryNames[category as keyof typeof categoryNames] || category; // Fallback to original if no mapping exists
@@ -171,6 +175,7 @@ https://www.leaffan.net/deldoku
 			if (/^\d/.test(c)) return; // skipping categories starting with a digit
 			if (/^WJC/.test(c)) return; // skipping categories starting with WJC
 			if (c.toUpperCase() !== 'OG' && /^[a-zA-Z]{2}$/.test(c)) return; // no logo lookup for ISO country codes
+			if (getJerseyNumber(c) !== null) return; // jersey numbers are drawn as SVG
 			findLogo(c);
 		});
 	});
@@ -434,10 +439,13 @@ https://www.leaffan.net/deldoku
 			></div>
 			{#each colCategories as colCat, colIdx (colIdx)}
 				<!-- {@const slug = slugify(colCat)} -->
+				{@const jerseyNumber = getJerseyNumber(colCat)}
 				<div
 					class="cell-size sm:size-24 md:size-28 flex items-center justify-center font-bold text-center bg-gray-100 text-xs sm:text-sm p-1 sm:p-2 hyphens-auto max-sm:overflow-hidden max-sm:wrap-anywhere"
 				>
-					{#if logoMap[colCat]}
+					{#if jerseyNumber !== null}
+						<JerseyIcon number={jerseyNumber} label={getCategoryName(colCat)} />
+					{:else if logoMap[colCat]}
 						<img
 							src={logoMap[colCat]}
 							alt={getCategoryName(colCat)}
@@ -462,11 +470,14 @@ https://www.leaffan.net/deldoku
 		<!-- Grid rows -->
 		{#each rowCategories as rowCat, rowIdx (rowIdx)}
 			<!-- {@const rslug = slugify(rowCat)} -->
+			{@const jerseyNumber = getJerseyNumber(rowCat)}
 			<div class="flex">
 				<div
 					class="cell-size sm:size-24 md:size-28 flex items-center justify-center font-bold text-center bg-gray-100 text-xs sm:text-sm p-1 sm:p-2 hyphens-auto max-sm:overflow-hidden max-sm:wrap-anywhere"
 				>
-					{#if logoMap[rowCat]}
+					{#if jerseyNumber !== null}
+						<JerseyIcon number={jerseyNumber} label={getCategoryName(rowCat)} />
+					{:else if logoMap[rowCat]}
 						<img
 							src={logoMap[rowCat]}
 							alt={getCategoryName(rowCat)}

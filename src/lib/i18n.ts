@@ -30,6 +30,7 @@ export type Translations = {
 	selectPlayer: string;
 	row: string;
 	column: string;
+	jerseyNumber: string;
 	cancel: string;
 	showDetails: string;
 	howToPlay: string;
@@ -223,7 +224,10 @@ export type CategoryKey =
 	| '1_season'
 	| '5_plus_seasons'
 	| '10_plus_seasons'
-	| '20_plus_seasons';
+	| '20_plus_seasons'
+	| '00s'
+	| '90s'
+	| 'repdigit_players';
 
 export const categories: Record<Language, Record<CategoryKey, string>> = {
 	de: {
@@ -367,7 +371,10 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'1_season': 'Eine DEL-Saison',
 		'5_plus_seasons': '5+ DEL-Saisons',
 		'20_plus_seasons': '20+ DEL-Saisons',
-		'10_plus_seasons': '10+ DEL-Saisons'
+		'10_plus_seasons': '10+ DEL-Saisons',
+		'00s': 'Einstellige Rückennummer',
+		'90s': 'Rückennummer in den 90ern',
+		repdigit_players: 'Schnapszahl-Rückennummer'
 	},
 	en: {
 		'20_goal': '20 Goals / Season',
@@ -510,7 +517,10 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'1_season': 'One DEL Season',
 		'5_plus_seasons': '5+ DEL Seasons',
 		'20_plus_seasons': '20+ DEL Seasons',
-		'10_plus_seasons': '10+ DEL Seasons'
+		'10_plus_seasons': '10+ DEL Seasons',
+		'00s': 'Single-digit jersey number',
+		'90s': 'Jersey number in the 90s',
+		repdigit_players: 'Repeating digits in jersey number'
 	}
 };
 
@@ -560,6 +570,7 @@ export const translations: Record<Language, Translations> = {
 		selectPlayer: 'Spieler auswählen',
 		row: 'Zeile',
 		column: 'Spalte',
+		jerseyNumber: 'Rückennummer',
 		cancel: 'Abbrechen',
 		showDetails: 'Details anzeigen',
 		howToPlay: 'Spielregeln',
@@ -642,6 +653,7 @@ export const translations: Record<Language, Translations> = {
 		selectPlayer: 'Select Player',
 		row: 'Row',
 		column: 'Column',
+		jerseyNumber: 'Jersey number',
 		cancel: 'Cancel',
 		showDetails: 'Show Details',
 		howToPlay: 'How to Play',
