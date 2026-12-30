@@ -1,7 +1,7 @@
 import { writable, derived, readonly } from 'svelte/store';
 import type { DELPlayer } from './data';
 import type { Language } from './i18n';
-import { loadPlayers, getStatsApiUrl } from './data';
+import { loadPlayers, getApiBasePath, getStatsApiUrl } from './data';
 
 export interface GameEntry {
 	timestamp: string; // ISO 8601 full timestamp
@@ -45,11 +45,16 @@ interface Auth {
 	token: string;
 }
 
-const AUTH_KEY = 'del_doku_auth';
+// The test instance shares the origin (and thus localStorage) with production but has its own accounts
+// (data_tst/), so it needs its own key; otherwise it would discard the production login as unknown.
+// Same "_tst" rule as dataDir() in stats.php.
+function authKey(): string {
+	return getApiBasePath().endsWith('_tst/') ? 'del_doku_auth_tst' : 'del_doku_auth';
+}
 
 function loadAuth(): Auth | null {
 	try {
-		const parsed = JSON.parse(localStorage.getItem(AUTH_KEY) ?? 'null');
+		const parsed = JSON.parse(localStorage.getItem(authKey()) ?? 'null');
 		return typeof parsed?.userId === 'string' && typeof parsed?.token === 'string' ? parsed : null;
 	} catch {
 		return null;
@@ -59,9 +64,9 @@ function loadAuth(): Auth | null {
 function saveAuth(auth: Auth | null) {
 	try {
 		if (auth) {
-			localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+			localStorage.setItem(authKey(), JSON.stringify(auth));
 		} else {
-			localStorage.removeItem(AUTH_KEY);
+			localStorage.removeItem(authKey());
 		}
 	} catch {
 		// localStorage unavailable (e.g. private window): stats then apply to this session only
