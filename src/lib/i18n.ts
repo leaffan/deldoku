@@ -224,6 +224,7 @@ export type CategoryKey =
 	| '1_season'
 	| '5_plus_seasons'
 	| '10_plus_seasons'
+	| '15_plus_seasons'
 	| '20_plus_seasons'
 	| '00s'
 	| '90s'
@@ -372,6 +373,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'5_plus_seasons': '5+ DEL-Saisons',
 		'20_plus_seasons': '20+ DEL-Saisons',
 		'10_plus_seasons': '10+ DEL-Saisons',
+		'15_plus_seasons': '15+ DEL-Saisons',
 		'00s': 'Einstellige Rückennummer',
 		'90s': 'Rückennummer in den 90ern',
 		repdigit_players: 'Schnapszahl-Rückennummer'
@@ -518,6 +520,7 @@ export const categories: Record<Language, Record<CategoryKey, string>> = {
 		'5_plus_seasons': '5+ DEL Seasons',
 		'20_plus_seasons': '20+ DEL Seasons',
 		'10_plus_seasons': '10+ DEL Seasons',
+		'15_plus_seasons': '15+ DEL Seasons',
 		'00s': 'Single-digit jersey number',
 		'90s': 'Jersey number in the 90s',
 		repdigit_players: 'Repeating digits in jersey number'
