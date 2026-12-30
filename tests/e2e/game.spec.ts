@@ -16,6 +16,19 @@ test('loads the daily challenge', async ({ game, page }) => {
 	expect(errors).toEqual([]);
 });
 
+test('shows jersey number categories as a jersey', async ({ game, page }) => {
+	// Column no_26 and row no_07 of the test challenge
+	for (const number of ['26', '7']) {
+		const jersey = page.getByRole('img', { name: `Rückennummer ${number}`, exact: true });
+		await expect(jersey).toBeVisible();
+		await expect(jersey.locator('text')).toHaveText(number);
+	}
+
+	await game.cell(2, 2).click();
+	await expect(game.dialog).toContainText('Rückennummer 7');
+	await expect(game.dialog).toContainText('Rückennummer 26');
+});
+
 test('marks incorrect and correct answers', async ({ game }) => {
 	await game.answer(0, 0, PLAYERS.wally.name);
 	await expect(game.cell(0, 0)).toHaveAccessibleName(/: falsch$/);
